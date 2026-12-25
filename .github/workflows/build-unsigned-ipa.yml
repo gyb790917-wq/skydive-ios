@@ -1,0 +1,22 @@
+name: Build unsigned Skydive IPA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/build-unsigned-ipa.yml
+jobs:
+  build:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: brew install xcodegen ripgrep
+      - name: Build unsigned IPA
+        run: bash Scripts/build-macos.sh
+      - name: Upload IPA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skydive-unsigned-ipa
+          path: .build/cell-use-demo-unsigned.ipa
+          if-no-files-found: warn
